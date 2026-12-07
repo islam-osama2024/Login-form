@@ -9,25 +9,39 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: url('../image/img.jpg') no-repeat;
-    background-size: cover;
-    background-position: center;
+    padding: 24px 16px;
+    background: #14100f;
+}
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('../image/img.jpg') center / cover no-repeat;
+    z-index: -2;
+}
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 9, 10, .55);
+    z-index: -1;
 }
 .wrapper {
-    width: 420px;
+    width: min(420px, 100%);
     background-color:rgb(35, 26, 29);
     color: #fff;
     border-radius:10px;
-    padding: 30px 40px;
+    padding: 30px 28px;
 }
 .wrapper h1 {
     font-size: 36px;
     text-align: center;
 }
 .wrapper .input-box {
+    position: relative;
     width: 100%;
-    height: 50%;
-    margin: 30px 0;
+    height: 52px;
+    margin: 26px 0;
 }
 .input-box input {
     width: 100%;
@@ -39,17 +53,19 @@ body {
     border-radius: 40px;
     font-size: 16px;
     color: #fff;
-    padding: 20px 45px 20px 20px;
+    padding: 0 48px 0 20px;
 }
 .input-box input::placeholder {
     color: #fff;
 }
 .input-box i {
-    position: relative;
-    right: -300px;
-    bottom: -5px;
-    transform: translatey(-50px);
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
     font-size: 20px;
+    color: #fff;
+    pointer-events: none;
 }
 .wrapper .remember-forget {
     display: flex;
@@ -70,13 +86,13 @@ body {
 }
 .wrapper .btn {
     width: 100%;
-    height: 45px;
+    height: 48px;
     background-color: #fff;
     border: none;
     outline: none;
     cursor: pointer;
     font-weight: bold;
-    border-radius: 40boldpx;
+    border-radius: 40px;
     font-size:20px;
     color: #333;
     box-shadow: 0 0 10px rgb(0, 0, 0, .1);
@@ -93,4 +109,12 @@ body {
 }
 .register-link p a:hover {
     text-decoration: underline;
+}
+@media (max-width: 400px) {
+    body { padding: 18px 14px; }
+    .wrapper { padding: 24px 20px; border-radius: 14px; }
+    .wrapper h1 { font-size: 30px; }
+    .wrapper .input-box { margin: 22px 0; }
+    .wrapper .remember-forget { font-size: 13px; }
+    .wrapper .btn { font-size: 18px; }
 }
