@@ -15,7 +15,14 @@
 <body>
     <div class="wrapper">
         <div class="flip" id="flip">
-            <form action="" id="loginForm" class="face face--front is-active" novalidate>
+            <div class="face face--welcome is-active" id="welcomeFace">
+                <h1>Welcome</h1>
+                <p class="sub">Front-end practice, one page at a time</p>
+                <p class="lead">Sign in to pick up where you left off, or create an account and start from the first lesson.</p>
+                <button type="button" class="btn btn-success" data-pane="login">Continue</button>
+            </div>
+
+            <form action="" id="loginForm" class="face face--login" novalidate>
                 <h1>Login</h1>
                 <p class="sub">Welcome back. Sign in to continue</p>
                 <div class="input-box">
@@ -38,7 +45,7 @@
                 </div>
             </form>
 
-            <form action="" id="signupForm" class="face face--back" novalidate aria-hidden="true">
+            <form action="" id="signupForm" class="face face--signup" novalidate aria-hidden="true">
                 <h1>Sign Up</h1>
                 <p class="sub">Create an account and start today</p>
                 <div class="input-box">

@@ -1,25 +1,42 @@
-/* Login / Sign Up card: 3D flip between faces, floating labels, press ripple,
-   validation feedback and a light pointer tilt on desktop. */
+/* Card with three faces (welcome, login, sign up) that flips between them,
+   plus floating labels, press ripple, validation feedback and a light pointer tilt. */
 (function () {
     var flip = document.getElementById('flip');
     var wrapper = document.querySelector('.wrapper');
     if (!flip || !wrapper) return;
 
     var faces = {
+        welcome: document.getElementById('welcomeFace'),
         login: document.getElementById('loginForm'),
         signup: document.getElementById('signupForm')
     };
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var current = 'login';
+    var current = 'welcome';
+    var angle = 0;
 
-    function faceHeight(face) {
-        return face ? face.offsetHeight : 0;
+    /* Keep exactly one face pointing at the viewer: the card rotates by 180 and the
+       incoming face is pre-placed on the far side, so the flip always reads as one move. */
+    function placeFaces() {
+        Object.keys(faces).forEach(function (key) {
+            var face = faces[key];
+            if (!face) return;
+            var visible = key === current;
+            face.style.transform = 'rotateY(' + ((visible ? 0 : 180) - angle) + 'deg)';
+            face.classList.toggle('is-active', visible);
+            if (visible) {
+                face.removeAttribute('aria-hidden');
+            } else {
+                face.setAttribute('aria-hidden', 'true');
+            }
+        });
+        flip.style.transform = 'rotateY(' + angle + 'deg)';
     }
 
     function syncHeight() {
-        flip.style.height = faceHeight(faces[current]) + 'px';
+        if (faces[current]) flip.style.height = faces[current].offsetHeight + 'px';
     }
 
+    placeFaces();
     syncHeight();
     window.addEventListener('resize', syncHeight);
     window.addEventListener('load', syncHeight);
@@ -29,36 +46,25 @@
 
     function showPane(name) {
         if (!faces[name] || name === current) return;
-        var outgoing = faces[current];
-        var incoming = faces[name];
         current = name;
 
-        flip.style.height = faceHeight(outgoing) + 'px';
-        void flip.offsetHeight;
+        angle += 180;
+        placeFaces();
+        syncHeight();
 
-        flip.classList.toggle('is-flipped', name === 'signup');
-        outgoing.classList.remove('is-active');
-        outgoing.setAttribute('aria-hidden', 'true');
-        incoming.classList.add('is-active');
-        incoming.removeAttribute('aria-hidden');
-        flip.style.height = faceHeight(incoming) + 'px';
-
-        window.setTimeout(function () {
-            if (current === name) syncHeight();
-        }, 640);
-
+        var target = faces[name];
         if (window.matchMedia('(pointer: fine)').matches) {
             window.setTimeout(function () {
-                var first = incoming.querySelector('input');
+                var first = target.querySelector('input');
                 if (first) first.focus({ preventScroll: true });
-            }, reduce ? 0 : 360);
+            }, reduce ? 0 : 300);
         }
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.switch-link'), function (link) {
-        link.addEventListener('click', function (event) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pane]'), function (trigger) {
+        trigger.addEventListener('click', function (event) {
             event.preventDefault();
-            showPane(link.getAttribute('data-pane'));
+            showPane(trigger.getAttribute('data-pane'));
         });
     });
 
@@ -76,7 +82,7 @@
         return firstBad;
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.face'), function (form) {
+    Array.prototype.forEach.call(document.querySelectorAll('form.face'), function (form) {
         Array.prototype.forEach.call(form.querySelectorAll('input[required]'), function (field) {
             field.addEventListener('input', function () {
                 if (field.value.trim() && field.checkValidity()) {
@@ -122,7 +128,16 @@
         wrapper.addEventListener('animationend', function () {
             wrapper.style.animation = 'none';
         });
+        var hovering = false;
+        wrapper.addEventListener('pointerenter', function () {
+            hovering = true;
+            wrapper.style.transform = '';
+        });
+        wrapper.addEventListener('pointerleave', function () {
+            hovering = false;
+        });
         document.addEventListener('pointermove', function (event) {
+            if (hovering) return;
             var x = event.clientX / window.innerWidth - 0.5;
             var y = event.clientY / window.innerHeight - 0.5;
             wrapper.style.transform = 'perspective(1000px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg)';
