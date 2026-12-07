@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login form UI built with HTML, CSS and Bootstrap.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/bootstrap.css">
     <link rel="stylesheet" href="css/style.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <title>project</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Login form | Islam Osama</title>
 </head>
 <body>
     <div class="wrapper">
         <form action="">
             <h1>login</h1>
             <div class="input-box">
-                <input type="text" placeholder="Username" required>
+                <input type="text" placeholder="Username" autocomplete="username" required>
                 <i class="bx bxs-user"></i>
             </div>
             <div class="input-box">
-                <input type="password" placeholder="password" required>
+                <input type="password" placeholder="password" autocomplete="current-password" required>
                 <i class='bx bxs-lock-alt'></i>
             </div>
             <div class="remember-forget">
@@ -32,8 +34,7 @@
             </div>
         </form>
     </div>
-    <script src="js/popper.min.js"></script>
     <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="js/bootstrap.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
