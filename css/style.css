@@ -68,18 +68,45 @@ body::after {
     position: relative;
     z-index: 1;
     width: min(420px, 100%);
+    color: var(--ink);
+    perspective: 1200px;
+    animation: rise .7s cubic-bezier(.22, .8, .25, 1) both;
+}
+
+/* the card itself is two faces of one flip */
+.flip {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .58s cubic-bezier(.3, .85, .25, 1), height .45s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+}
+
+.flip.is-flipped { transform: rotateY(180deg); }
+
+.face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     padding: 34px 26px 28px;
     border-radius: 22px;
-    color: var(--ink);
-    background: linear-gradient(160deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .06));
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .04)),
+        linear-gradient(160deg, rgba(60, 48, 108, .94), rgba(28, 22, 54, .92));
     border: 1px solid rgba(255, 255, 255, .24);
     box-shadow:
         0 26px 60px -20px rgba(0, 0, 0, .7),
         inset 0 1px 0 rgba(255, 255, 255, .28);
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
-    animation: rise .7s cubic-bezier(.22, .8, .25, 1) both;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    pointer-events: none;
 }
+
+.face.is-active { pointer-events: auto; }
+
+.face--back { transform: rotateY(180deg); }
 
 @keyframes rise {
     from { opacity: 0; transform: translateY(20px) scale(.985); }
@@ -105,11 +132,25 @@ body::after {
 }
 
 .wrapper .sub {
-    margin: 12px 0 4px;
-    text-align: center;
-    font-size: 14px;
-    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 14px 0 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: rgba(246, 244, 255, .66);
     animation: fade .8s .12s ease both;
+}
+
+.wrapper .sub::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep));
 }
 
 @keyframes fade {
@@ -209,9 +250,10 @@ body::after {
     outline: none;
     cursor: pointer;
     border-radius: 14px;
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: .02em;
+    letter-spacing: .16em;
+    text-transform: uppercase;
     color: #26170a;
     background: linear-gradient(135deg, #fde68a, var(--accent) 45%, var(--accent-deep));
     box-shadow: 0 14px 30px -12px rgba(249, 115, 22, .85), inset 0 1px 0 rgba(255, 255, 255, .55);
@@ -252,13 +294,13 @@ body::after {
 
 @media (max-width: 400px) {
     body { padding: 20px 14px; }
-    .wrapper { padding: 28px 20px 24px; border-radius: 18px; }
+    .face { padding: 28px 20px 24px; border-radius: 18px; }
     .wrapper h1 { font-size: 29px; }
-    .wrapper .sub { font-size: 13px; }
+    .wrapper .sub { font-size: 9.5px; letter-spacing: .14em; gap: 7px; }
     .wrapper .input-box { height: 52px; margin: 16px 0; }
     .input-box input { font-size: 16px; }
     .wrapper .remember-forget { font-size: 13px; }
-    .wrapper .btn { height: 50px; font-size: 16px; }
+    .wrapper .btn { height: 50px; font-size: 13px; letter-spacing: .14em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -290,8 +332,8 @@ body::after {
 .wrapper .input-box input:focus + label,
 .wrapper .input-box input:not(:placeholder-shown) + label {
     top: 7px;
-    transform: translateY(0) scale(.68);
-    letter-spacing: .04em;
+    transform: translateY(0) scale(.66);
+    letter-spacing: .13em;
     color: var(--accent);
 }
 
