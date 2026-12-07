@@ -10,8 +10,10 @@
         login: document.getElementById('loginForm'),
         signup: document.getElementById('signupForm')
     };
+    var panel = document.querySelector('.panel--welcome');
+    var wide = window.matchMedia('(min-width: 900px)');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var current = 'welcome';
+    var current = wide.matches ? 'login' : 'welcome';
     var angle = 0;
 
     /* Keep exactly one face pointing at the viewer: the card rotates by 180 and the
@@ -30,6 +32,7 @@
             }
         });
         flip.style.transform = 'rotateY(' + angle + 'deg)';
+        if (panel) panel.classList.toggle('is-alt', current === 'signup');
     }
 
     function syncHeight() {
@@ -39,6 +42,20 @@
     placeFaces();
     syncHeight();
     window.addEventListener('resize', syncHeight);
+
+    /* wide screens show the welcome panel beside the form, so the card opens on the form */
+    function fitMode() {
+        if (wide.matches && current === 'welcome') {
+            current = 'login';
+            placeFaces();
+        }
+        syncHeight();
+    }
+    if (wide.addEventListener) {
+        wide.addEventListener('change', fitMode);
+    } else if (wide.addListener) {
+        wide.addListener(fitMode);
+    }
     window.addEventListener('load', syncHeight);
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncHeight);
