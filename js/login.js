@@ -11,6 +11,12 @@
         signup: document.getElementById('signupForm')
     };
     var panel = document.querySelector('.panel--welcome');
+    var panelLead = document.getElementById('panelLead');
+    var panelCopy = {
+        welcome: 'Sign in to pick up where you left off, or create an account to get started.',
+        login: 'Sign in to pick up where you left off.',
+        signup: 'Create your account and start building.'
+    };
     var wide = window.matchMedia('(min-width: 900px)');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var current = wide.matches ? 'login' : 'welcome';
@@ -33,6 +39,7 @@
         });
         flip.style.transform = 'rotateY(' + angle + 'deg)';
         if (panel) panel.classList.toggle('is-alt', current === 'signup');
+        if (panelLead) panelLead.textContent = panelCopy[current] || panelCopy.login;
     }
 
     function syncHeight() {
