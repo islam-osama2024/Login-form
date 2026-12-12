@@ -331,6 +331,7 @@ body::after {
     align-items: center;
     gap: 10px;
     max-width: min(92vw, 400px);
+    width: max-content;
     padding: 13px 19px;
     border-radius: 14px;
     background: rgba(18, 15, 38, .93);
