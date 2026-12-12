@@ -92,6 +92,33 @@
         });
     });
 
+        /* "Coming soon" toast — for the links and the submit button that have no backend yet */
+    var toast = null;
+    var toastTimer = null;
+    function showSoon(message) {
+        if (!toast) {
+            toast = document.createElement("div");
+            toast.className = "soon-toast";
+            toast.setAttribute("role", "status");
+            toast.setAttribute("aria-live", "polite");
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.remove("is-on");
+        void toast.offsetWidth;
+        toast.classList.add("is-on");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+            toast.classList.remove("is-on");
+        }, 2800);
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-soon]"), function (trigger) {
+        trigger.addEventListener("click", function (event) {
+            event.preventDefault();
+            showSoon(trigger.getAttribute("data-soon") || "Coming soon — this demo has no backend yet.");
+        });
+    });
     function validate(form) {
         var firstBad = null;
         Array.prototype.forEach.call(form.querySelectorAll('input[required]'), function (field) {
@@ -116,8 +143,12 @@
         });
 
         form.addEventListener('submit', function (event) {
+            event.preventDefault();
             var firstBad = validate(form);
-            if (!firstBad) return;
+            if (!firstBad) {
+                showSoon('Coming soon — this demo has no backend yet.');
+                return;
+            }
             event.preventDefault();
             if (!reduce) {
                 form.classList.remove('shake');
